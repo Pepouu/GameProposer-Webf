@@ -51,11 +51,8 @@ pnpm-debug.log*
 
 # Környezeti változók és titkok (SOHA ne kerüljenek Gitbe)
 .env
-.env.local
 .env.*.local
 backend/.env
-frontend/.env
-frontend/.env.local
 
 # IDE és OS
 .idea/
