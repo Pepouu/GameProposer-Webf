@@ -1,0 +1,64 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Java / Maven
+backend/target/
+backend/.mvn/timing.properties
+*.jar
+*.war
+*.log
+
+# Lokális H2 adatbázis fájlok (Docker nélküli futtatásnál ne kerüljenek Gitbe)
+backend/data/
+*.mv.db
+*.trace.db
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+npm-debug.log*
+pnpm-debug.log*
+
+# Környezeti változók és titkok (SOHA ne kerüljenek Gitbe)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# IDE és OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
