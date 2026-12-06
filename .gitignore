@@ -40,6 +40,7 @@ backend/.mvn/timing.properties
 backend/data/
 *.mv.db
 *.trace.db
+data/
 
 # Node / Next.js
 frontend/node_modules/

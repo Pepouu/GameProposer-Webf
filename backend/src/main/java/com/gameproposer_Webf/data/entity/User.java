@@ -1,6 +1,9 @@
 package com.gameproposer_Webf.data.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
@@ -9,10 +12,13 @@ import java.util.Set;
 @Table(name = "users")
 public class User {
 
+    @Getter
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Getter
+    @Setter
     @Column(nullable = false, length = 100)
     private String name;
 
@@ -22,10 +28,12 @@ public class User {
     @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
+    @Setter
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private Role role = Role.USER;
 
+    @Setter
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "user_preferred_genres", joinColumns = @JoinColumn(name = "user_id"))
     @Enumerated(EnumType.STRING)
@@ -44,13 +52,9 @@ public class User {
         this.role = role;
     }
 
-    public Long getId() { return id; }
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
     public String getEmail() { return email; }
     public String getPasswordHash() { return passwordHash; }
     public Role getRole() { return role; }
     public Set<Genre> getPreferredGenres() { return preferredGenres; }
-    public void setPreferredGenres(Set<Genre> preferredGenres) { this.preferredGenres = preferredGenres; }
     public Instant getCreatedAt() { return createdAt; }
 }
