@@ -8,6 +8,7 @@ import com.gameproposer_Webf.data.repository.GameRepository;
 import com.gameproposer_Webf.data.repository.UserRepository;
 import com.gameproposer_Webf.exception.ResourceNotFoundException;
 import com.gameproposer_Webf.service.dto.GameResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,15 +20,11 @@ import java.util.Locale;
 import java.util.Set;
 
 @Service
+@RequiredArgsConstructor
 public class GameService {
 
     private final GameRepository gameRepository;
     private final UserRepository userRepository;
-
-    public GameService(GameRepository gameRepository, UserRepository userRepository) {
-        this.gameRepository = gameRepository;
-        this.userRepository = userRepository;
-    }
 
     @Transactional(readOnly = true)
     public List<GameResponse> listGames(

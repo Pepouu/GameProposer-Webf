@@ -9,6 +9,7 @@ import com.gameproposer_Webf.service.dto.LoginResponse;
 import com.gameproposer_Webf.service.dto.RegisterRequest;
 import com.gameproposer_Webf.service.dto.RegisterResponse;
 import com.gameproposer_Webf.exception.DuplicateEmailException;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 @Service
+@RequiredArgsConstructor
 public class AuthService {
 
     private static final int MAX_BCRYPT_BYTES = 72;
@@ -26,15 +28,6 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
-    public AuthService(
-            UserRepository userRepository,
-            PasswordEncoder passwordEncoder,
-            JwtService jwtService
-    ) {
-        this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
-        this.jwtService = jwtService;
-    }
 
     @Transactional
     public RegisterResponse register(RegisterRequest request) {

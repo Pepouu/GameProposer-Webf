@@ -4,6 +4,7 @@ import com.gameproposer_Webf.data.entity.Genre;
 import com.gameproposer_Webf.data.entity.Platform;
 import com.gameproposer_Webf.service.dto.GameResponse;
 import com.gameproposer_Webf.service.impl.GameService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
@@ -12,14 +13,11 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/games")
 public class GameController {
 
     private final GameService gameService;
-
-    public GameController(GameService gameService) {
-        this.gameService = gameService;
-    }
 
     @GetMapping
     public List<GameResponse> listGames(

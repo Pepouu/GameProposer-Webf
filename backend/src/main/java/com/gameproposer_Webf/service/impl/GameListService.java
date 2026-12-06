@@ -7,6 +7,8 @@ import com.gameproposer_Webf.data.repository.GameRepository;
 import com.gameproposer_Webf.data.repository.UserRepository;
 import com.gameproposer_Webf.exception.ResourceNotFoundException;
 import com.gameproposer_Webf.service.dto.*;
+import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.stereotype.Service;
@@ -18,6 +20,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class GameListService {
 
     private final GameListRepository gameListRepository;
@@ -25,17 +28,6 @@ public class GameListService {
     private final GameRepository gameRepository;
     private final UserRepository userRepository;
 
-    public GameListService(
-            GameListRepository gameListRepository,
-            GameListItemRepository gameListItemRepository,
-            GameRepository gameRepository,
-            UserRepository userRepository
-    ) {
-        this.gameListRepository = gameListRepository;
-        this.gameListItemRepository = gameListItemRepository;
-        this.gameRepository = gameRepository;
-        this.userRepository = userRepository;
-    }
 
     @Transactional(readOnly = true)
     public List<GameListResponse> myLists(String email) {

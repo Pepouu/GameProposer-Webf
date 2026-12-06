@@ -4,20 +4,18 @@ import com.gameproposer_Webf.service.dto.LoginResponse;
 import com.gameproposer_Webf.service.dto.UpdatePreferredGenresRequest;
 import com.gameproposer_Webf.service.impl.UserProfileService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/users")
 public class UserController {
 
     private final UserProfileService userProfileService;
-
-    public UserController(UserProfileService userProfileService) {
-        this.userProfileService = userProfileService;
-    }
 
     @GetMapping("/me")
     public ResponseEntity<LoginResponse.UserProfileResponse> me(@AuthenticationPrincipal Jwt jwt) {

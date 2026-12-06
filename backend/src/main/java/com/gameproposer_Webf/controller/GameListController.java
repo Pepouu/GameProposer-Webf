@@ -3,6 +3,7 @@ package com.gameproposer_Webf.controller;
 import com.gameproposer_Webf.service.dto.*;
 import com.gameproposer_Webf.service.impl.GameListService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -12,14 +13,11 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/lists")
 public class GameListController {
 
     private final GameListService gameListService;
-
-    public GameListController(GameListService gameListService) {
-        this.gameListService = gameListService;
-    }
 
     @GetMapping("/public")
     public List<GameListResponse> publicLists() {
