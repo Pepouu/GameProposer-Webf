@@ -66,22 +66,11 @@ $rng.GetBytes($bytes)
 $rng.Dispose()
 ```
 
-Példa `.env` tartalom:
-```env
-API_URL=http://localhost:9090
-SPRING_PROFILES_ACTIVE=dev
-PORT=9090
-JWT_SECRET=<generalt-legalabb-32-bajtos-titkos-kulcs>
-JWT_EXPIRATION_MS=86400000
-CORS_ALLOWED_ORIGINS=http://localhost:3000
-```
-
 3. Indítsd el a Spring Boot backendet (`9090`-es porton):
 ```bash
 cd backend
 ./mvnw spring-boot:run
 ```
-*(Windows-on: `mvnw.cmd spring-boot:run`)*
 
 4. Egy új terminálban indítsd el a Next.js frontendet (`3000`-es porton):
 ```bash
@@ -99,7 +88,7 @@ A helyi H2 adatbázisfájlok (`backend/data/`) nem részei a repónak: a sémát
 Fejlesztői (`SPRING_PROFILES_ACTIVE=dev`) módban az alkalmazás induláskor automatikusan létrehozza az alapértelmezett tesztfiókokat (opcionálisan felülírhatók az `APP_SEED_ADMIN_PASSWORD` és `APP_SEED_PLAYER_PASSWORD` környezeti változókkal):
 
 | E-mail | Jelszó | Szerepkör |
-| :--- | :--- | :--- |
+|:-----| :--- | :--- |
 | `admin@gameproposer.local` | `AdminPass123!` | `ADMIN` |
 | `player@gameproposer.local` | `PlayerPass123!` | `USER` |
 
